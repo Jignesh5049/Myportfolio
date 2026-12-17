@@ -13,7 +13,6 @@ const navigation = [
 
 export default function Layout() {
   const { pathname, hash } = useLocation();
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [dark, setDark] = useState(() => {
     try {
@@ -35,23 +34,13 @@ export default function Layout() {
 
   useEffect(() => {
     function updateScroll() {
-      const y = window.scrollY;
-      setScrolled(y > 12);
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (maxScroll <= 0) {
-        setScrollProgress(0);
-        return;
-      }
-      setScrollProgress(Math.min(1, Math.max(0, y / maxScroll)));
+      setScrolled(window.scrollY > 12);
     }
 
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
     };
   }, [pathname]);
 
@@ -95,11 +84,6 @@ export default function Layout() {
         Skip to content
       </a>
       <header className="site-header" data-scrolled={scrolled ? "true" : "false"}>
-        <div
-          className="scroll-progress"
-          aria-hidden="true"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-        />
         <div className="wrap header-inner">
           <Link to="/" className="wordmark">
             <span className="monogram" aria-hidden="true">

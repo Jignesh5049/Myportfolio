@@ -69,7 +69,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
-  scrollbar-gutter: stable;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -472,18 +479,6 @@ a:hover .icon-ext {
 
 :root[data-theme="dark"] .site-header[data-scrolled="true"] {
   box-shadow: 0 6px 24px -12px rgba(0, 0, 0, 0.55);
-}
-
-.scroll-progress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--accent);
-  transform-origin: left center;
-  pointer-events: none;
-  transition: transform 0.22s var(--ease-out-quart);
 }
 
 .header-inner {
