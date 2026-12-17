@@ -1,25 +1,23 @@
 # Jignesh Prajapati Portfolio
 
-Modern portfolio built with React and Vite (Rolldown), featuring project case studies, skills timeline, and contact form support.
+Personal portfolio built with React and Vite (`rolldown-vite`), featuring project case studies, experience and education timelines, and contact support.
 
 Live site: https://jigneshprotfolio.vercel.app/
 
 ## Highlights
 
-- Dark/light theme toggle
-- Project listing + project details pages
-- Mobile screenshot-friendly galleries
-- Skills and experience sections with modal details
-- Contact form with EmailJS integration
+- Responsive layout with system-aware light and dark themes
+- Filterable project archive (`/projects`) and individual case-study pages (`/projects/:slug`)
+- Web and mobile project screenshot galleries
+- Experience, education, and skills pages (`/experience`, `/about`)
+- Contact form powered by EmailJS when configured, with direct email fallback
 
 ## Tech Stack
 
 - React 19
 - React Router
-- Framer Motion
-- Lucide React
-- Vite (via `rolldown-vite`)
-- Express (optional local server in `server/`)
+- Vite (`rolldown-vite`)
+- Express (optional local contact API in `server/`)
 
 ## Getting Started
 
@@ -29,7 +27,7 @@ Live site: https://jigneshprotfolio.vercel.app/
 npm install
 ```
 
-2. Configure environment variables:
+2. Configure environment variables (optional, for the EmailJS form):
 
 Copy `.env.example` to `.env` and set your EmailJS credentials.
 
@@ -59,12 +57,12 @@ npm run dev
 
 ```text
 .
-├── src/                  # Frontend source
-├── public/               # Static assets
-├── server/               # Optional backend endpoint(s)
-├── docs/                 # Static docs/deploy assets
+├── src/                  # Frontend source, components, pages, and assets
+├── public/               # Static favicon and public assets
+├── server/               # Optional backend contact API
 ├── EMAILJS_SETUP.md
 ├── TROUBLESHOOTING.md
+├── vercel.json           # Client-side route rewrites for Vercel
 └── vite.config.js
 ```
 
