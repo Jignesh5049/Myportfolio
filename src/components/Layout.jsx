@@ -12,7 +12,7 @@ export default function Layout() {
   const [dark, setDark] = useState(() => {
     try {
       const saved = localStorage.getItem("theme-mode");
-      return saved ? saved === "dark" : true;
+      return saved === "dark";
     } catch {
       return false;
     }
@@ -28,8 +28,10 @@ export default function Layout() {
   }, [dark]);
 
   useEffect(() => {
-    if (hash === "#contact" || hash === "#work" || hash === "#main-content") {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
+    if (hash === "#contact" || hash === "#work" || hash === "#demo" || hash === "#main-content") {
+      const target = document.getElementById(hash.slice(1));
+      target?.scrollIntoView();
+      if (hash === "#demo") target?.focus({ preventScroll: true });
     } else {
       window.scrollTo(0, 0);
     }

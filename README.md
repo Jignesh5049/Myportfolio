@@ -6,11 +6,13 @@ Live site: https://jigneshprotfolio.vercel.app/
 
 ## Highlights
 
-- Responsive workbench design with light and dark themes
-- An interactive project viewer, a filterable project archive, and shareable case-study URLs
+- Responsive portfolio with light and dark themes
+- A playable BizNest inventory demo, a filterable project archive, and shareable case-study URLs
 - Original project screenshots and mobile-friendly galleries
 - Experience, education, and skills pages
 - Contact form when EmailJS is configured; direct email otherwise
+
+The BizNest demo is client-side only. Its products, inventory, and sales are sample data; nothing is saved or sent. Reset or refresh to start over.
 
 ## Tech Stack
 
