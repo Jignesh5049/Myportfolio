@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import jpLogo from "../assets/jp.png";
 import { ABOUT_COPY } from "../data/profile.js";
 import { smoothScrollTo } from "../utils/scroll.js";
 import { Arrow, GitHub, Mail, MapPin, Moon, Sun } from "./Icons.jsx";
@@ -87,7 +88,7 @@ export default function Layout() {
         <div className="wrap header-inner">
           <Link to="/" className="wordmark">
             <span className="monogram" aria-hidden="true">
-              JP
+              <img src={jpLogo} alt="" width="34" height="34" />
             </span>
             <span>Jignesh Prajapati</span>
           </Link>

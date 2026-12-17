@@ -511,17 +511,22 @@ a:hover .icon-ext {
   height: 34px;
   display: grid;
   place-items: center;
+  border: var(--border);
   border-radius: var(--radius-sm);
-  font: 600 0.78rem / 1 var(--mono);
-  letter-spacing: -0.04em;
-  color: var(--on-action);
-  background: var(--action);
-  transition: transform 0.36s var(--ease-spring), background-color 0.28s var(--ease-out-quart);
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.36s var(--ease-spring), border-color 0.28s var(--ease-out-quart);
+}
+
+.monogram img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .wordmark:hover .monogram {
   transform: scale(1.06) rotate(-4deg);
-  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .site-header nav,
@@ -1874,7 +1879,7 @@ a:hover .icon-ext {
 @media (max-width: 440px) {
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; }
   .wordmark { min-width: 0; gap: 6px; font-size: .8rem; }
-  .wordmark .monogram { flex: none; width: 29px; height: 32px; }
+  .wordmark .monogram { flex: none; width: 30px; height: 30px; }
   .header-actions { gap: 6px; }
   .header-contact { padding-inline: 8px; }
   .header-contact svg { display: none; }
