@@ -615,10 +615,117 @@ a:hover .icon-ext {
    -------------------------------------------------------------------------- */
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(32px, 6vw, 76px);
+  gap: clamp(32px, 6vw, 72px);
   padding-block: clamp(44px, 7vw, 92px) clamp(52px, 8vw, 100px);
+}
+
+.hero-stage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--wash);
+  overflow: hidden;
+}
+
+.hero-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border-bottom: var(--border);
+}
+
+.hero-stage-tabs {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-stage-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.72rem / 1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background-color 0.25s var(--ease-out-quart),
+    color 0.25s var(--ease-out-quart),
+    border-color 0.25s var(--ease-out-quart);
+}
+
+.hero-stage-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.hero-stage-tab[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--on-action);
+  border-color: var(--action);
+}
+
+.hero-stage-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--wash);
+  background-image: radial-gradient(var(--rule) 1px, transparent 1px);
+  background-size: 18px 18px;
+  transition: background-color 0.35s var(--ease-out-quart);
+}
+
+.hero-stage-viewport.stage-mobile {
+  background-color: var(--mat);
+}
+
+.hero-stage-panel {
+  position: absolute;
+  inset: clamp(14px, 2.2vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.985);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.42s var(--ease-out-quart),
+    transform 0.56s var(--ease-out-expo),
+    visibility 0s linear 0.42s;
+}
+
+.hero-stage-panel[data-active="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.42s var(--ease-out-quart),
+    transform 0.56s var(--ease-out-expo),
+    visibility 0s linear 0s;
+}
+
+.hero-stage-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-top: var(--border);
 }
 
 .hero-copy {

@@ -7,7 +7,10 @@ import {
   Calendar,
   CategoryIcon,
   ExternalLink,
+  Globe,
   Layers,
+  PenTool,
+  Smartphone,
 } from "./Icons.jsx";
 
 function useScrollReveal(ref, immediate) {
@@ -154,6 +157,143 @@ export function Portrait({ priority = false }) {
         <span>Flutter · React Native · Full-Stack Web</span>
       </figcaption>
     </figure>
+  );
+}
+
+const heroDisciplines = [
+  {
+    id: "mobile",
+    label: "Mobile",
+    Icon: Smartphone,
+    mode: "mobile",
+    stack: "Flutter · React Native · Supabase",
+    ctaLabel: "Explore Mobile Apps",
+    category: "Mobile Apps",
+    title: "BizNest Shop mobile screens",
+    screens: [PROJECT_IMAGES.bns[0], PROJECT_IMAGES.bns[2]],
+  },
+  {
+    id: "web",
+    label: "Web",
+    Icon: Globe,
+    mode: "desktop",
+    stack: "React · Python · Flask",
+    ctaLabel: "Explore Web Projects",
+    category: "Web Development",
+    title: "Vintage Rides Hub web interface",
+    screens: [PROJECT_IMAGES.vrh[1]],
+  },
+  {
+    id: "uiux",
+    label: "UI/UX",
+    Icon: PenTool,
+    mode: "desktop",
+    stack: "Figma · Component Systems · Web UI",
+    ctaLabel: "Explore UI/UX Work",
+    category: "UI/UX",
+    title: "FlightAware Figma concept",
+    screens: [PROJECT_IMAGES.fa[0]],
+  },
+];
+
+export function HeroStage() {
+  const [activeId, setActiveId] = useState("mobile");
+  const current =
+    heroDisciplines.find((item) => item.id === activeId) ?? heroDisciplines[0];
+
+  return (
+    <div className="hero-stage" aria-label="Featured discipline previews">
+      <div className="hero-stage-bar">
+        <span className="mockup-dots" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <div
+          className="hero-stage-tabs"
+          role="group"
+          aria-label="Switch portfolio discipline preview"
+        >
+          {heroDisciplines.map((item) => {
+            const Icon = item.Icon;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className="hero-stage-tab"
+                aria-pressed={item.id === current.id}
+                onClick={() => setActiveId(item.id)}
+              >
+                <Icon size={13} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div
+        className={`hero-stage-viewport ${
+          current.mode === "mobile" ? "stage-mobile" : "stage-desktop"
+        }`}
+      >
+        {heroDisciplines.map((item) => {
+          const isActive = item.id === current.id;
+          return (
+            <div
+              key={item.id}
+              className="hero-stage-panel"
+              data-active={isActive ? "true" : "false"}
+              aria-hidden={!isActive}
+            >
+              {item.mode === "mobile" ? (
+                <div className="mockup-phones">
+                  <div className="mockup-phone-frame">
+                    <LazyImage
+                      src={item.screens[0]}
+                      alt={`${item.title} primary view`}
+                      width={390}
+                      height={844}
+                      priority={isActive}
+                    />
+                  </div>
+                  <div className="mockup-phone-frame phone-secondary">
+                    <LazyImage
+                      src={item.screens[1]}
+                      alt={`${item.title} secondary view`}
+                      width={390}
+                      height={844}
+                      priority={isActive}
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="mockup-browser-frame">
+                  <LazyImage
+                    src={item.screens[0]}
+                    alt={item.title}
+                    width={1280}
+                    height={800}
+                    priority={isActive}
+                  />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="hero-stage-foot">
+        <span className="stack-line">{current.stack}</span>
+        <Link
+          className="text-link"
+          to={`/projects?category=${encodeURIComponent(current.category)}`}
+        >
+          <span>{current.ctaLabel}</span>
+          <Arrow size={14} />
+        </Link>
+      </div>
+    </div>
   );
 }
 

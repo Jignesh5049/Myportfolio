@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   AnimatedText,
-  Portrait,
+  HeroStage,
   ProjectSpotlight,
   RevealSection,
 } from "../components/Editorial.jsx";
@@ -112,7 +112,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <Portrait priority />
+        <HeroStage />
       </section>
 
       <hr className="section-rule" />
