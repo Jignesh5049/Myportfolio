@@ -12,7 +12,7 @@ export default function Layout() {
   const [dark, setDark] = useState(() => {
     try {
       const saved = localStorage.getItem("theme-mode");
-      return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return saved ? saved === "dark" : true;
     } catch {
       return false;
     }

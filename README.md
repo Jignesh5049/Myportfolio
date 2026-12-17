@@ -6,8 +6,8 @@ Live site: https://jigneshprotfolio.vercel.app/
 
 ## Highlights
 
-- Responsive editorial design with light and dark themes
-- Featured work, a filterable project archive, and shareable case-study URLs
+- Responsive workbench design with light and dark themes
+- An interactive project viewer, a filterable project archive, and shareable case-study URLs
 - Original project screenshots and mobile-friendly galleries
 - Experience, education, and skills pages
 - Contact form when EmailJS is configured; direct email otherwise

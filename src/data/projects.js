@@ -201,6 +201,7 @@ export const PROJECTS = [
         id: 8,
         slug: "vintage-rides-hub",
         cardTitle: "Vintage Rides Hub",
+        coverIndex: 1,
         title: "Vintage Rides Hub - Car Rental & Sales Platform",
         category: "Web Development",
         shortDesc:
@@ -261,6 +262,7 @@ export const PROJECTS = [
         id: 11,
         slug: "biznest-business-enablement-platform",
         cardTitle: "BizNest",
+        coverIndex: 1,
         title: "BizNest - Business Enablement Platform",
         category: "Web Development",
         shortDesc:
@@ -282,6 +284,7 @@ export const PROJECTS = [
         id: 12,
         slug: "biznest-mobile-business-app",
         cardTitle: "BizNest Mobile",
+        coverIndex: 1,
         title: "BizNest - Mobile Business App",
         category: "Mobile Apps",
         shortDesc:

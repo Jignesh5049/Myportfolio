@@ -38,7 +38,7 @@ export function ProjectTile({ project, number, featured = false }) {
       <Link to={`/projects/${project.slug}`} className="tile-link">
         <div className={`project-art ${mobile ? "art-mobile" : "art-desktop"} ${!images.length ? "art-type" : ""}`}>
           {images.length ? <>
-            <img src={mobile && featured && images.length > 1 ? images[1] : images[0]} alt="" loading="lazy" decoding="async" />
+            <img src={images[project.coverIndex ?? 0] ?? images[0]} alt="" loading="lazy" decoding="async" />
             {mobile && featured && images.length > 2 && <img className="art-secondary" src={images[2]} alt="" loading="lazy" decoding="async" />}
           </> : <span aria-hidden="true">{project.category === "Data & Analytics" ? "Data / Analysis" : project.category}</span>}
         </div>
