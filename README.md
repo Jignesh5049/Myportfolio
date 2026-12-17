@@ -1,25 +1,23 @@
 # Jignesh Prajapati Portfolio
 
-Modern portfolio built with React and Vite (Rolldown), featuring project case studies, skills timeline, and contact form support.
+Personal portfolio built with React and Vite (`rolldown-vite`), featuring project case studies, experience and education timelines, and contact support.
 
 Live site: https://jigneshprotfolio.vercel.app/
 
 ## Highlights
 
-- Responsive portfolio with light and dark themes
-- A playable BizNest inventory demo, a filterable project archive, and shareable case-study URLs
-- Original project screenshots and mobile-friendly galleries
-- Experience, education, and skills pages
-- Contact form when EmailJS is configured; direct email otherwise
-
-The BizNest demo is client-side only. Its products, inventory, and sales are sample data; nothing is saved or sent. Reset or refresh to start over.
+- Responsive layout with system-aware light and dark themes
+- Filterable project archive (`/projects`) and individual case-study pages (`/projects/:slug`)
+- Web and mobile project screenshot galleries
+- Experience, education, and skills pages (`/experience`, `/about`)
+- Contact form powered by EmailJS when configured, with direct email fallback
 
 ## Tech Stack
 
 - React 19
 - React Router
-- Vite (via `rolldown-vite`)
-- Express (optional local server in `server/`)
+- Vite (`rolldown-vite`)
+- Express (optional local contact API in `server/`)
 
 ## Getting Started
 
@@ -29,7 +27,7 @@ The BizNest demo is client-side only. Its products, inventory, and sales are sam
 npm install
 ```
 
-2. Configure environment variables:
+2. Configure environment variables (optional, for the EmailJS form):
 
 Copy `.env.example` to `.env` and set your EmailJS credentials.
 
@@ -59,19 +57,18 @@ npm run dev
 
 ```text
 .
-├── src/                  # Frontend source
-├── public/               # Static assets
-├── server/               # Optional backend endpoint(s)
-├── docs/                 # Static docs/deploy assets
+├── src/                  # Frontend source, components, pages, and assets
+├── public/               # Static favicon and public assets
+├── server/               # Optional backend contact API
 ├── EMAILJS_SETUP.md
 ├── TROUBLESHOOTING.md
+├── vercel.json           # Client-side route rewrites for Vercel
 └── vite.config.js
 ```
 
 ## Notes
 
 - `dist/` is generated during build and is not committed.
-- The Vercel rewrites let readers open project detail links directly.
 - Keep `.env` private. Use `.env.example` for shared config keys.
 
 ## License

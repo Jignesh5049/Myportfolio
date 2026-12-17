@@ -1,7 +1,3 @@
-import cvmLogo from "../assets/cvm.png";
-import jjisLogo from "../assets/jjis.png";
-import kjLogo from "../assets/K. J Thakker.png";
-
 export const EXPERIENCE = [
     {
         id: 1,
@@ -11,10 +7,10 @@ export const EXPERIENCE = [
         location: "Vadodara",
         timeline: "January 2026 - April 2026",
         responsibilities: [
-            "Developing cross-platform mobile applications using Flutter and Dart framework.",
-            "Building responsive UI components and implementing state management solutions.",
-            "Collaborating with the development team on real-world client projects and feature implementations.",
-            "Learning best practices for mobile app architecture and clean code principles.",
+            "Developing cross-platform mobile applications using the Flutter and Dart framework.",
+            "Building responsive UI components and implementing state management across app screens.",
+            "Collaborating with the engineering team on client projects and feature delivery.",
+            "Applying clean architecture patterns and maintainable mobile code conventions.",
         ],
     },
     {
@@ -25,9 +21,9 @@ export const EXPERIENCE = [
         location: "Anand",
         timeline: "(15 days) 2025",
         responsibilities: [
-            "Created wireframes, modern UI screens, and interactive prototypes using Figma.",
-            "Worked on layout structuring, component design, spacing systems, and user flow optimization.",
-            "Collaborated with the design team in fast-paced tasks, improving visual hierarchy and usability.",
+            "Created wireframes, mobile and web UI screens, and interactive prototypes in Figma.",
+            "Worked on layout grids, reusable components, spacing systems, and user flows.",
+            "Collaborated with the design team to refine visual hierarchy and screen usability.",
         ],
     },
 ];
@@ -46,8 +42,8 @@ export const SKILL_GROUPS = [
         items: ["Flutter", "Dart", "React Native"],
     },
     {
-        title: "Data + Others",
-        items: ["Python Basics", "Data Analysis", "Charts & Reports"],
+        title: "Data & Backend",
+        items: ["Node.js", "MongoDB", "Python", "Data Analysis"],
     },
 ];
 
@@ -59,8 +55,6 @@ export const EDUCATION = [
         university: "CVM University, V.V. Nagar",
         timeline: "2022 - 2026",
         stats: ["CGPA: 7.33 / 10"],
-        logo: cvmLogo,
-        logoAlt: "CVM University logo",
     },
     {
         id: 2,
@@ -68,25 +62,14 @@ export const EDUCATION = [
         institution: "Jay Jalaram International School, Anand",
         timeline: "Class 12 (2022) - Class 10 (2020)",
         stats: ["Class 12: 50%", "Class 10: 61%"],
-        logo: jjisLogo,
-        logoAlt: "Jay Jalaram International School logo",
-    },
-    {
-        id: 3,
-        degree: "KG to 6 Standard",
-        institution: "Smt. K. J Thakker Balshala",
-        timeline: "2008 - 2015",
-        stats: [],
-        logo: kjLogo,
-        logoAlt: "K. J Thakker Balshala logo",
     },
 ];
 
 export const ABOUT_COPY = {
     intro:
-        "Aspiring Mobile Developer with hands-on experience in building mobile apps, UI/UX design, and web projects. I combine technical expertise in mobile development and UI to create impactful digital solutions.",
+        "Mobile and web developer with a background in UI/UX design. I build cross-platform apps in Flutter and React Native alongside full-stack web applications.",
     background:
-        "From designing intuitive mobile interfaces to developing full-stack applications with ML-powered features, I am driven by the challenge of solving real-world problems through technology.",
+        "From Figma wireframes to shipping production features, I focus on practical interfaces and clean implementation for everyday workflows.",
     location: "Anand, Gujarat, India",
     email: "prajapatijignesh255@gmail.com",
 };
