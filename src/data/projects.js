@@ -5,10 +5,6 @@ import f4 from "../assets/f4.png";
 import fa1 from "../assets/fa1.png";
 import fa2 from "../assets/fa2.png";
 import fa3 from "../assets/fa3.png";
-import fe1 from "../assets/fe-1.png";
-import fe2 from "../assets/fe-2.png";
-import fe3 from "../assets/fe-3.png";
-import fe4 from "../assets/fe-4.png";
 import hcPic1 from "../assets/hc-pic1.PNG";
 import hcPic2 from "../assets/hc-pic2.PNG";
 import hcPic3 from "../assets/hc-pic3.PNG";
@@ -24,38 +20,18 @@ import vrh2 from "../assets/vrh-2.png";
 import vrh3 from "../assets/vrh-3.png";
 import vrh4 from "../assets/vrh-4.png";
 import vrh5 from "../assets/vrh-5.png";
-import et1 from "../assets/ET-1.jpeg";
-import et2 from "../assets/ET-2.jpeg";
-import qu1 from "../assets/Qu-1.jpeg";
-import qu2 from "../assets/Qu-2.jpeg";
-import qu3 from "../assets/Qu-3.jpeg";
 import biznest1 from "../assets/b.png";
 import biznest2 from "../assets/b1.png";
 import biznest3 from "../assets/b2.png";
-import bn from "../assets/bn.jpeg";
-import bn1 from "../assets/bn1.jpeg";
-import bn2 from "../assets/bn2.jpeg";
-import bn3 from "../assets/bn3.jpeg";
-import bn4 from "../assets/bn4.jpeg";
-import bns from "../assets/bns.jpeg";
-import bns1 from "../assets/bns1.jpeg";
-import bns2 from "../assets/bns2.jpeg";
-import bns3 from "../assets/bns3.jpeg";
-import bns4 from "../assets/bns4.jpeg";
 
 export const PROJECT_IMAGES = {
     fa: [fa1, fa2, fa3],
     f: [f1, f2, f3, f4],
-    fe: [fe1, fe2, fe3, fe4],
     hc: [hcPic1, hcPic2, hcPic3],
     km: [km1, km2, km3, km4],
     sm: [sm1, sm2, sm3],
     vrh: [vrh1, vrh2, vrh3, vrh4, vrh5],
-    et: [et1, et2],
-    qu: [qu1, qu2, qu3],
     biznest: [biznest1, biznest2, biznest3],
-    bn: [bn, bn1, bn2, bn3, bn4],
-    bns: [bns, bns1, bns2, bns3, bns4],
 };
 
 export const PROJECT_CATEGORIES = [
@@ -64,9 +40,223 @@ export const PROJECT_CATEGORIES = [
     "UI/UX",
     "Mobile Apps",
     "Data & Analytics",
+    "AI & Automation",
 ];
 
 export const PROJECTS = [
+    {
+        "id": 101,
+        "slug": "bookmyzone",
+        "title": "BookMyZone",
+        "category": "Web Development",
+        "role": "In-house product · The Velnix",
+        "shortDesc": "Staff dashboard for gaming cafés, pool halls, arcades and sports venues to manage bookings and the floor in one place.",
+        "tech": [
+            "Web dashboard",
+            "Bookings",
+            "Venue operations"
+        ],
+        "highlights": [
+            "See which stations are free, held, occupied or under maintenance.",
+            "Manage staff bookings, walk-ins and sessions with venue-specific rules.",
+            "Configure prices, track receipts and loyalty activity, and give staff access appropriate to their roles."
+        ],
+        "timeline": "2026",
+        "coverMark": "BMZ",
+        "coverDetail": "Bookings · floor · billing",
+        "liveUrl": "https://www.bookmyzone.in/",
+        "caseStudyUrl": "https://www.thevelnix.com/products/bookmyzone"
+    },
+    {
+        "id": 102,
+        "slug": "supporters-marketplace",
+        "title": "Supporters",
+        "category": "Mobile Apps",
+        "role": "The Velnix team project · In development",
+        "shortDesc": "A web and mobile platform for discovering businesses, browsing their products and services, and contacting sellers.",
+        "tech": [
+            "Next.js",
+            "React Native",
+            "Expo",
+            "Fastify",
+            "PostgreSQL"
+        ],
+        "highlights": [
+            "Business profiles showcase products and services and let sellers share updates.",
+            "Buyers can search for businesses, follow them and get in touch through enquiries or messages.",
+            "Web and mobile clients share a backend so listings and activity stay connected."
+        ],
+        "timeline": "2026",
+        "coverMark": "SUP",
+        "coverDetail": "Discovery · listings · messaging",
+        "githubUrl": "https://github.com/Jignesh5049/supporters",
+        "caseStudyUrl": "https://www.thevelnix.com/work/business-discovery-networking-platform"
+    },
+    {
+        "id": 103,
+        "slug": "restaurant-voice-ordering",
+        "title": "AI Restaurant Ordering",
+        "category": "AI & Automation",
+        "role": "Client project · The Velnix",
+        "shortDesc": "A phone ordering assistant that checks the menu, captures requests and passes orders to the restaurant team.",
+        "tech": [
+            "Next.js",
+            "NestJS",
+            "ElevenLabs",
+            "Socket.IO"
+        ],
+        "highlights": [
+            "The voice assistant captures item choices and changes during the call.",
+            "Staff use a live kitchen board to update preparation, ready and completion status.",
+            "The platform also covers menu availability, customer records, loyalty points and sales reports."
+        ],
+        "timeline": "2026",
+        "coverMark": "VOX",
+        "coverDetail": "Voice · menu · kitchen",
+        "githubUrl": "https://github.com/Jignesh5049/Voice-agent",
+        "caseStudyUrl": "https://www.thevelnix.com/work/ai-restaurant-ordering-platform"
+    },
+    {
+        "id": 104,
+        "slug": "the-velnix-website",
+        "title": "The Velnix Website",
+        "category": "Web Development",
+        "role": "Founder · Studio website",
+        "shortDesc": "The studio’s public website, bringing its services, client case studies, in-house products and project enquiries together.",
+        "tech": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS"
+        ],
+        "highlights": [
+            "Organizes the studio’s capabilities around what it can build for clients.",
+            "Separates completed client work, work in development and first-party products.",
+            "Gives prospects a way to explore case studies and start a project enquiry."
+        ],
+        "timeline": "2026",
+        "coverMark": "VX",
+        "coverDetail": "Studio · work · products",
+        "githubUrl": "https://github.com/Jignesh5049/The-Velnix",
+        "liveUrl": "https://www.thevelnix.com/"
+    },
+    {
+        "id": 105,
+        "slug": "chronocart",
+        "title": "ChronoCart",
+        "category": "Web Development",
+        "role": "E-commerce frontend",
+        "shortDesc": "A luxury watch storefront concept with product discovery, wishlists and a shopping cart.",
+        "tech": [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Zustand",
+            "Framer Motion"
+        ],
+        "highlights": [
+            "Built responsive catalogue and product-detail screens.",
+            "Used local state to keep wishlist and cart interactions consistent.",
+            "Designed and animated the storefront around product imagery. No live payments are claimed."
+        ],
+        "timeline": "2026",
+        "coverMark": "CC",
+        "coverDetail": "Catalogue · wishlist · cart",
+        "githubUrl": "https://github.com/Jignesh5049/Chronocart"
+    },
+    {
+        "id": 106,
+        "slug": "photography-portfolio",
+        "title": "Photography Portfolio",
+        "category": "Web Development",
+        "role": "Personal project",
+        "shortDesc": "A responsive photo and video portfolio that gives work in different aspect ratios room to breathe.",
+        "tech": [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "GSAP"
+        ],
+        "highlights": [
+            "Presents portrait and landscape media in a responsive gallery.",
+            "Uses indexed media dimensions to reserve space before assets load.",
+            "Adds gallery transitions while keeping the photos and videos the focus."
+        ],
+        "timeline": "2026",
+        "coverMark": "35",
+        "coverDetail": "Photography · video · gallery",
+        "githubUrl": "https://github.com/Jignesh5049/Photography"
+    },
+    {
+        "id": 107,
+        "slug": "travel-ai",
+        "title": "Travel AI",
+        "category": "AI & Automation",
+        "role": "Full-stack project",
+        "shortDesc": "A trip planner that suggests destinations and itineraries based on mood, budget and available time.",
+        "tech": [
+            "Next.js",
+            "Express",
+            "FastAPI",
+            "MongoDB"
+        ],
+        "highlights": [
+            "Collects traveller preferences and turns them into itinerary suggestions.",
+            "Separates the web interface, API and recommendation service.",
+            "Supports saving, sharing and exporting plans; weather context depends on configuration."
+        ],
+        "timeline": "2026",
+        "coverMark": "TR",
+        "coverDetail": "Mood · budget · itinerary",
+        "githubUrl": "https://github.com/Jignesh5049/travel-AI"
+    },
+    {
+        "id": 108,
+        "slug": "ai-resume-analyzer",
+        "title": "AI Resume Analyzer",
+        "category": "Data & Analytics",
+        "role": "Full-stack project",
+        "shortDesc": "A résumé-to-job-description comparison tool with a score breakdown and suggestions for skills to highlight.",
+        "tech": [
+            "Python",
+            "FastAPI",
+            "React",
+            "TypeScript",
+            "spaCy"
+        ],
+        "highlights": [
+            "Parses PDF, DOCX and text résumés for comparison with a target job description.",
+            "Normalizes skills and shows a weighted score breakdown rather than just a number.",
+            "Highlights gaps and possible improvements. The score is guidance, not a hiring decision."
+        ],
+        "timeline": "2026",
+        "coverMark": "CV",
+        "coverDetail": "Parse · compare · score",
+        "githubUrl": "https://github.com/Jignesh5049/Resume-ana"
+    },
+    {
+        "id": 109,
+        "slug": "sahaay-ai",
+        "title": "Sahaay AI",
+        "category": "AI & Automation",
+        "role": "Offline-first prototype",
+        "shortDesc": "A multilingual intake prototype that organizes metro passenger complaints into reviewable work items.",
+        "tech": [
+            "React",
+            "TypeScript",
+            "IndexedDB"
+        ],
+        "highlights": [
+            "Handles Gujarati, Hindi and English text, including mixed-language entries.",
+            "Groups complaints by department and flags likely duplicates using local rules.",
+            "Keeps drafts and work items on-device for staff review when connectivity is limited."
+        ],
+        "timeline": "2026",
+        "coverMark": "SA",
+        "coverDetail": "Intake · triage · offline",
+        "githubUrl": "https://github.com/Jignesh5049/matro-hacks"
+    },
     {
         id: 11,
         slug: "biznest-business-enablement-platform",
@@ -90,50 +280,6 @@ export const PROJECTS = [
         ],
     },
     {
-        id: 12,
-        slug: "biznest-mobile-business-app",
-        cardTitle: "BizNest Mobile",
-        coverIndex: 1,
-        title: "BizNest - Mobile Business App",
-        category: "Mobile Apps",
-        shortDesc:
-            "Business-owner mobile app for managing products, inventory, orders, customers, and daily expenses from a phone.",
-        tech: ["React Native", "Node.js", "MongoDB", "JWT", "Supabase"],
-        timeline: "2026",
-        role: "Mobile Developer",
-        imagesKey: "bn",
-        hasMobileScreenshots: true,
-        githubUrl: "https://github.com/Jignesh5049/biznest-mobile",
-        highlights: [
-            "Built owner dashboard screens showing revenue, order counts, profit summaries, and recent activity.",
-            "Implemented product creation, pricing updates, and stock-level controls.",
-            "Added customer and order management screens to track payment status, fulfillment progress, and purchase history.",
-            "Integrated expense tracking, support ticket handling, and JWT-authenticated role access.",
-        ],
-    },
-    {
-        id: 13,
-        slug: "biznest-shop-mobile-customer-app",
-        cardTitle: "BizNest Shop",
-        coverIndex: 0,
-        title: "BizNest Shop - Mobile Customer App",
-        category: "Mobile Apps",
-        shortDesc:
-            "Customer mobile shopping app with store discovery, search filters, cart checkout, order tracking, and support tickets.",
-        tech: ["React Native", "Node.js", "MongoDB", "JWT", "Supabase"],
-        timeline: "2026",
-        role: "Mobile Developer",
-        imagesKey: "bns",
-        hasMobileScreenshots: true,
-        githubUrl: "https://github.com/Jignesh5049/biznest-shop-mobile",
-        highlights: [
-            "Built storefront browsing with search and category filtering across local sellers.",
-            "Implemented product reviews, wishlist saving, and cart-to-checkout flows.",
-            "Added live order status tracking, order history, and delivery address management.",
-            "Connected customer support ticket creation and login to the shared MongoDB backend.",
-        ],
-    },
-    {
         id: 8,
         slug: "vintage-rides-hub",
         cardTitle: "Vintage Rides Hub",
@@ -152,48 +298,6 @@ export const PROJECTS = [
             "Trained a Python regression model served via Flask to estimate resale prices from historical listings.",
             "Implemented search filters, booking modals, and availability updates.",
             "Structured the React frontend with Context API state for dynamic vehicle listings.",
-        ],
-    },
-    {
-        id: 9,
-        slug: "expense-tracker-flutter",
-        cardTitle: "Expense Tracker",
-        title: "Expense Tracker - Personal Finance Management App",
-        category: "Mobile Apps",
-        shortDesc:
-            "Flutter expense tracker with category breakdowns, swipe-to-delete with undo, and spending charts.",
-        tech: ["Flutter", "Dart", "Charts", "State Management"],
-        timeline: "2025",
-        role: "Flutter Developer",
-        imagesKey: "et",
-        hasMobileScreenshots: true,
-        githubUrl: "https://github.com/Jignesh5049/expense-tracker-flutter",
-        highlights: [
-            "Built daily expense logging organized by category with quick entry forms.",
-            "Implemented swipe-to-delete gestures with snackbar undo support.",
-            "Added bar and category charts to visualize monthly spending distribution.",
-            "Persisted expense entries locally with date-based filtering and sorting.",
-        ],
-    },
-    {
-        id: 10,
-        slug: "flutter-quiz-master",
-        cardTitle: "Flutter Quiz Master",
-        title: "Flutter Quiz Master - Interactive Learning App",
-        category: "Mobile Apps",
-        shortDesc:
-            "Flutter quiz app for practicing framework concepts with instant scoring and answer breakdowns.",
-        tech: ["Flutter", "Dart", "Quiz Logic", "UI Animation"],
-        timeline: "2025",
-        role: "Flutter Developer",
-        imagesKey: "qu",
-        hasMobileScreenshots: true,
-        githubUrl: "https://github.com/Jignesh5049/flutter-quiz-master",
-        highlights: [
-            "Created multiple-choice question flows covering core Flutter and Dart concepts.",
-            "Built a summary screen displaying total score, percentage, and question-by-question answer review.",
-            "Added clear visual states distinguishing selected answers from correct options.",
-            "Structured screen transitions and question state without external quiz packages.",
         ],
     },
     {
@@ -231,26 +335,6 @@ export const PROJECTS = [
             "Designed the hero search bar, destination filter sections, and newsletter signup layout.",
             "Organized travel packages and booking services into scannable grid cards.",
             "Paired large destination photography with clear hierarchy for trip selection.",
-        ],
-    },
-    {
-        id: 3,
-        slug: "foodieexpress-food-delivery",
-        cardTitle: "FoodieExpress",
-        title: "foodieExpress - Food Delivery Mobile App",
-        category: "Mobile Apps",
-        shortDesc:
-            "Mobile food delivery UI covering restaurant search, menu customization, cart checkout, and order status screens.",
-        tech: ["Figma", "Mobile UI", "Prototyping"],
-        timeline: "2025",
-        role: "UI/UX Designer",
-        imagesKey: "fe",
-        hasMobileScreenshots: true,
-        highlights: [
-            "Designed restaurant discovery screens with search, category filters, ratings, and delivery times.",
-            "Laid out menu detail cards with dish descriptions, pricing, and item add-ons.",
-            "Prototyped cart quantity controls, checkout summaries, and payment method selection.",
-            "Designed live order progress screens with delivery milestones and ETA updates.",
         ],
     },
     {

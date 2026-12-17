@@ -15,7 +15,7 @@ export default function Experience() {
       <PageIntro
         label="Profile / Timeline"
         title="Experience"
-        description="Hands-on work across mobile development and interface design, alongside a degree in Information Technology."
+        description="Founder experience at The Velnix, earlier mobile and design roles, and studies in Information Technology."
       />
 
       <hr className="section-rule" />

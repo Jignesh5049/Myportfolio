@@ -26,7 +26,7 @@ export default function Projects() {
       <PageIntro
         label="Portfolio / Archive"
         title="Work"
-        description="Mobile apps, full-stack web platforms, UI/UX concepts, and data analysis projects."
+        description="Web and mobile products, AI workflows, interface concepts, and data projects."
       />
 
       <hr className="section-rule" />

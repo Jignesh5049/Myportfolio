@@ -105,7 +105,7 @@ export default function ProjectDetails() {
               <li key={line}>{line}</li>
             ))}
           </ul>
-          {(project.liveUrl || project.githubUrl) && (
+          {(project.liveUrl || project.githubUrl || project.caseStudyUrl) && (
             <div className="inline-links">
               {project.liveUrl && (
                 <a
@@ -115,6 +115,12 @@ export default function ProjectDetails() {
                   rel="noopener noreferrer"
                 >
                   <span>Live project</span>
+                  <ExternalLink size={15} />
+                </a>
+              )}
+              {project.caseStudyUrl && (
+                <a className="button secondary" href={project.caseStudyUrl} target="_blank" rel="noopener noreferrer">
+                  <span>Studio case study</span>
                   <ExternalLink size={15} />
                 </a>
               )}

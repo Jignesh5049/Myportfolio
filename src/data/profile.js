@@ -1,4 +1,24 @@
+export const FOUNDER = {
+    id: "founder",
+    position: "Founder",
+    company: "The Velnix",
+    companyUrl: "https://www.thevelnix.com/",
+    location: "Anand, Gujarat, India",
+    timeline: "June 2026 – Present",
+    founded: "Founded 1 June 2026",
+    summary: "I founded The Velnix, a product and engineering studio in Anand. We build software around how people actually work, from the first workflow sketch to a working product.",
+    services: "Web platforms, mobile apps, interface design, custom software, AI integration and business workflow automation.",
+    cofounders: ["Karan Mistry", "Mihir Rabari", "Jaivik Prajapati"],
+    product: "Our first in-house product gives gaming cafés and sports venues a single place to handle bookings, walk-ins, floor activity, pricing and billing.",
+    responsibilities: [
+        "Work with the founding team on product direction, interface design and engineering delivery.",
+        "Help businesses turn day-to-day operational needs into web platforms, mobile apps and connected workflows.",
+        "Build BookMyZone as an in-house product for gaming and sports venue teams.",
+    ],
+};
+
 export const EXPERIENCE = [
+    FOUNDER,
     {
         id: 1,
         position: "Flutter Developer Intern",

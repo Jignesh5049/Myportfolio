@@ -1855,3 +1855,37 @@ a:hover .icon-ext {
     scroll-behavior: auto !important;
   }
 }
+
+.founder-jump { text-decoration-color: var(--rule); text-underline-offset: .25em; }
+.founder-section { padding-block: clamp(40px, 7vw, 90px); }
+.founder-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; gap: clamp(23px, 6vw, 86px); }
+.founder-grid h2 { margin-block: 14px; }
+.founder-grid .lead { margin-bottom: 15px; }
+.founder-grid .inline-links { align-items: center; margin-top: 20px; }
+.founder-notes { border: var(--border); border-radius: var(--radius-lg, 16px); background: var(--surface); }
+.founder-notes > div { padding: clamp(15px, 2.4vw, 27px); }
+.founder-notes > div + div { border-top: var(--border); }
+.founder-notes .eyebrow { margin-bottom: 6px; }
+.founder-notes h3 { margin-bottom: 7px; }
+.founder-notes p:not(.eyebrow) { color: var(--muted); }
+.founder-notes .text-link { display: inline-flex; margin-top: 11px; }
+.project-cover { width: min(100%, 410px); min-height: 170px; padding: 20px; display: grid; justify-items: center; align-content: center; gap: 10px; border: var(--border); border-radius: var(--radius-lg, 16px); color: var(--ink); text-align: center; }
+.project-cover > svg { color: var(--accent); }
+.project-cover > strong { font-size: clamp(2.7rem, 7vw, 4.5rem); letter-spacing: -.07em; line-height: 1; }
+.project-cover > span { color: var(--muted); font: .75rem/1.4 var(--mono); }
+@media (max-width: 760px) {
+  .founder-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; }
+  .wordmark { min-width: 0; gap: 6px; font-size: .8rem; }
+  .wordmark .monogram { flex: none; width: 29px; height: 32px; }
+  .header-actions { gap: 6px; }
+  .header-contact { padding-inline: 8px; }
+  .header-contact svg { display: none; }
+  .site-header nav { min-width: 0; gap: clamp(9px, 4.2vw, 18px); flex-wrap: wrap; }
+  .contact-inner { grid-template-columns: minmax(0,1fr); padding: 16px; }
+  .contact-copy { min-width: 0; }
+  .contact-copy .button { max-width: 100%; }
+  .contact-copy .button span { overflow-wrap: anywhere; }
+}

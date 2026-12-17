@@ -166,11 +166,11 @@ const heroDisciplines = [
     label: "Mobile",
     Icon: Smartphone,
     mode: "mobile",
-    stack: "Flutter · React Native · Supabase",
+    stack: "Figma · Mobile UI · Prototyping",
     ctaLabel: "Explore Mobile Apps",
     category: "Mobile Apps",
-    title: "BizNest Shop mobile screens",
-    screens: [PROJECT_IMAGES.bns[0], PROJECT_IMAGES.bns[2]],
+    title: "Frutify mobile design concept",
+    screens: [PROJECT_IMAGES.f[0], PROJECT_IMAGES.f[2]],
   },
   {
     id: "web",
@@ -411,7 +411,9 @@ export function MockupStage({
   const secondaryIndex = (screenIndex + 1) % images.length;
   const chromeLabel = mobile
     ? "Mobile App Preview"
-    : project.category === "Data & Analytics"
+    : project.coverMark
+      ? "Project Overview"
+      : project.category === "Data & Analytics"
       ? "Regression Model"
       : "Interface Preview";
 
@@ -490,7 +492,13 @@ export function MockupStage({
             </div>
           )
         ) : (
-          <AnalyticsPlaceholder />
+          project.coverMark ? (
+            <div className="project-cover" aria-hidden="true">
+              <CategoryIcon category={project.category} size={25} />
+              <strong>{project.coverMark}</strong>
+              <span>{project.coverDetail}</span>
+            </div>
+          ) : <AnalyticsPlaceholder />
         )}
       </div>
     </div>

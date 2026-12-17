@@ -17,12 +17,13 @@ import {
 import { getProjectBySlug, PROJECTS } from "../data/projects.js";
 import { smoothScrollTo } from "../utils/scroll.js";
 import Contact from "./Contact.jsx";
+import FounderSection from "../components/FounderSection.jsx";
 
 const featuredSlugs = [
   "biznest-business-enablement-platform",
-  "biznest-mobile-business-app",
-  "vintage-rides-hub",
-  "expense-tracker-flutter",
+  "bookmyzone",
+  "supporters-marketplace",
+  "restaurant-voice-ordering",
 ];
 
 const journeySteps = [
@@ -67,10 +68,10 @@ export default function Home() {
       <section className="wrap home-hero" aria-labelledby="home-heading">
         <div className="hero-copy">
           <div className="hero-dateline">
-            <span className="inline-meta">
+            <Link className="inline-meta founder-jump" to="/#founder">
               <Code size={14} />
-              <span>Mobile &amp; Web Developer</span>
-            </span>
+              <span>Founder, The Velnix · Developer</span>
+            </Link>
             <span aria-hidden="true">—</span>
             <span className="inline-meta">
               <MapPin size={14} />
@@ -84,8 +85,7 @@ export default function Home() {
             immediate
           />
           <p className="lead">
-            Designing and building cross-platform mobile apps and web tools for
-            everyday operations.
+            I’m the founder of The Velnix. My team and I build web and mobile products for everyday operations, including BookMyZone for gaming and sports venues.
           </p>
           <div className="hero-actions">
             <a
@@ -164,13 +164,17 @@ export default function Home() {
 
       <hr className="section-rule" />
 
+      <FounderSection />
+
+      <hr className="section-rule" />
+
       <section
         className="wrap journey-section"
         aria-labelledby="journey-heading"
       >
         <div className="journey-grid">
           <div className="journey-sticky">
-            <p className="eyebrow">02 / The Journey</p>
+            <p className="eyebrow">The Journey</p>
             <AnimatedText
               as="h2"
               id="journey-heading"

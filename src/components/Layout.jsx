@@ -66,7 +66,7 @@ export default function Layout() {
   }
 
   useEffect(() => {
-    if (hash === "#contact" || hash === "#work" || hash === "#main-content") {
+    if (hash === "#contact" || hash === "#work" || hash === "#founder" || hash === "#main-content") {
       const id = hash.slice(1);
       const frame = requestAnimationFrame(() => smoothScrollTo(id));
       return () => cancelAnimationFrame(frame);

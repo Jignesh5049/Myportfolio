@@ -27,7 +27,7 @@ export default function About() {
       <PageIntro
         label="Profile / Overview"
         title="About me"
-        description="Developer and UI/UX designer building mobile apps, web dashboards, and design systems from Anand, Gujarat."
+        description="Founder of The Velnix, developer and designer based in Anand, Gujarat."
       />
 
       <hr className="section-rule" />
@@ -45,11 +45,11 @@ export default function About() {
             Flutter, React Native, and React.
           </p>
           <p>
-            Outside of internships at Venom Technology and TenUp Software
-            Service, I lead product engineering at{" "}
-            <a href="https://www.thevelnix.com/">The Velnix</a>, where we built{" "}
-            <a href="https://www.bookmyzone.in/">BookMyZone</a> to simplify
-            reservations and floor operations for venue staff.
+            I founded <a href="https://www.thevelnix.com/">The Velnix</a> in
+            June 2026. Our first in-house product,{" "}
+            <Link to="/projects/bookmyzone">BookMyZone</Link>, helps venue teams
+            manage bookings and floor operations.{" "}
+            <Link to="/#founder">More about the studio and founding team</Link>.
           </p>
           <Link className="button primary" to="/#contact">
             <Mail size={15} />
