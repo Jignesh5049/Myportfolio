@@ -1560,14 +1560,31 @@ a:hover .icon-ext {
 .lightbox-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 60;
-  display: grid;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: var(--ink);
   place-items: center;
   padding: clamp(16px, 4vw, 40px);
   background: rgba(20, 21, 19, 0.82);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   animation: lightbox-fade 0.28s var(--ease-out-quart) both;
+}
+
+.lightbox-backdrop[open] {
+  display: grid;
+}
+
+.lightbox-backdrop::backdrop {
+  background: transparent;
+}
+
+html:has(.lightbox-backdrop[open]) {
+  overflow: hidden;
 }
 
 .lightbox-dialog {

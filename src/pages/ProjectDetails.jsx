@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { AnimatedText, LazyImage, PageIntro } from "../components/Editorial.jsx";
 import {
@@ -16,33 +16,53 @@ export default function ProjectDetails() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
   const [lightbox, setLightbox] = useState(null);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  const triggerRef = useRef(null);
 
   const images = project ? PROJECT_IMAGES[project.imagesKey] ?? [] : [];
   const activeScreen =
     lightbox && lightbox.slug === slug ? lightbox.index : null;
 
-  useEffect(() => {
-    if (activeScreen === null || !images.length) return undefined;
+  const viewerOpen = activeScreen !== null && Boolean(images[activeScreen]);
 
-    function onKeyDown(event) {
-      if (event.key === "Escape") {
-        setLightbox(null);
-      } else if (event.key === "ArrowRight") {
-        setLightbox((prev) =>
-          prev ? { slug, index: (prev.index + 1) % images.length } : null
-        );
-      } else if (event.key === "ArrowLeft") {
-        setLightbox((prev) =>
-          prev
-            ? { slug, index: (prev.index - 1 + images.length) % images.length }
-            : null
-        );
-      }
+  useLayoutEffect(() => {
+    if (!viewerOpen || !dialogRef.current) return undefined;
+    const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
+    dialog.showModal();
+    closeRef.current?.focus();
+    return () => {
+      if (dialog.open) dialog.close();
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    };
+  }, [viewerOpen, slug]);
+
+  function moveScreen(offset) {
+    setLightbox(previous => previous ? {
+      slug,
+      index: (previous.index + offset + images.length) % images.length,
+    } : null);
+  }
+
+  function onDialogKeyDown(event) {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveScreen(event.key === "ArrowRight" ? 1 : -1);
+      return;
     }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeScreen, images.length, slug]);
+    if (event.key !== "Tab") return;
+    const controls = event.currentTarget.querySelectorAll("button:not([disabled]), a[href]");
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  }
 
   if (!project) return <NotFound />;
 
@@ -164,7 +184,10 @@ export default function ProjectDetails() {
                         ? "frame-mobile"
                         : "frame-desktop"
                     }`}
-                    onClick={() => setLightbox({ slug, index })}
+                    onClick={(event) => {
+                      triggerRef.current = event.currentTarget;
+                      setLightbox({ slug, index });
+                    }}
                     aria-label={`Inspect ${labelTitle} screenshot ${index + 1} in lightbox`}
                   >
                     {!project.hasMobileScreenshots && (
@@ -207,18 +230,21 @@ export default function ProjectDetails() {
         </Link>
       </div>
 
-      {activeScreen !== null && images[activeScreen] && (
-        <div
+      {viewerOpen && (
+        <dialog
+          ref={dialogRef}
           className="lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
           aria-label={`${labelTitle} screenshot ${activeScreen + 1} of ${images.length}`}
-          onClick={() => setLightbox(null)}
+          onKeyDown={onDialogKeyDown}
+          onCancel={(event) => {
+            event.preventDefault();
+            setLightbox(null);
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setLightbox(null);
+          }}
         >
-          <div
-            className="lightbox-dialog"
-            onClick={(event) => event.stopPropagation()}
-          >
+          <div className="lightbox-dialog">
             <div className="lightbox-bar">
               <span className="eyebrow">
                 {labelTitle} · Screen {String(activeScreen + 1).padStart(2, "0")} /{" "}
@@ -230,13 +256,7 @@ export default function ProjectDetails() {
                     <button
                       type="button"
                       className="lightbox-btn"
-                      onClick={() =>
-                        setLightbox({
-                          slug,
-                          index:
-                            (activeScreen - 1 + images.length) % images.length,
-                        })
-                      }
+                      onClick={() => moveScreen(-1)}
                       aria-label="Previous screenshot"
                     >
                       <Arrow direction="left" size={16} />
@@ -244,12 +264,7 @@ export default function ProjectDetails() {
                     <button
                       type="button"
                       className="lightbox-btn"
-                      onClick={() =>
-                        setLightbox({
-                          slug,
-                          index: (activeScreen + 1) % images.length,
-                        })
-                      }
+                      onClick={() => moveScreen(1)}
                       aria-label="Next screenshot"
                     >
                       <Arrow direction="right" size={16} />
@@ -271,7 +286,7 @@ export default function ProjectDetails() {
                   className="lightbox-btn"
                   onClick={() => setLightbox(null)}
                   aria-label="Close lightbox"
-                  autoFocus
+                  ref={closeRef}
                 >
                   <Close size={17} />
                 </button>
@@ -284,7 +299,7 @@ export default function ProjectDetails() {
               />
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

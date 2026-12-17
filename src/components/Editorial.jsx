@@ -334,7 +334,7 @@ function AnalyticsPlaceholder() {
         width="420"
         height="176"
         fill="none"
-        aria-label="Smartphone price prediction chart by hardware specification"
+        aria-label="Illustrative smartphone price chart. Sample values only."
       >
         <path
           d="M28 20v132h364"
@@ -414,7 +414,7 @@ export function MockupStage({
     : project.coverMark
       ? "Project Overview"
       : project.category === "Data & Analytics"
-      ? "Regression Model"
+      ? "Illustrative chart · sample data"
       : "Interface Preview";
 
   return (

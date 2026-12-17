@@ -78,8 +78,11 @@ export default function Layout() {
         className="skip-link"
         href="#main-content"
         onClick={(event) => {
+          const main = document.getElementById("main-content");
+          if (!main) return;
           event.preventDefault();
-          smoothScrollTo("main-content", 76);
+          main.focus({ preventScroll: true });
+          smoothScrollTo(main, 76);
         }}
       >
         Skip to content

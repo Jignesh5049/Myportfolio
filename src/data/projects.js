@@ -311,7 +311,6 @@ export const PROJECTS = [
         tech: ["Python", "Pandas", "Matplotlib", "Scikit-learn", "Jupyter"],
         timeline: "2025",
         role: "Data Analyst & ML Engineer",
-        githubUrl: "https://github.com/Jignesh5049/flipkart-mobile-sales-analytics",
         highlights: [
             "Cleaned and analyzed Flipkart mobile phone listings to compare brand pricing, RAM/storage tiers, and ratings.",
             "Plotted price distributions and feature correlation charts with Matplotlib.",
