@@ -6,18 +6,16 @@ Live site: https://jigneshprotfolio.vercel.app/
 
 ## Highlights
 
-- Dark/light theme toggle
-- Project listing + project details pages
-- Mobile screenshot-friendly galleries
-- Skills and experience sections with modal details
-- Contact form with EmailJS integration
+- Responsive editorial design with light and dark themes
+- Featured work, a filterable project archive, and shareable case-study URLs
+- Original project screenshots and mobile-friendly galleries
+- Experience, education, and skills pages
+- Contact form when EmailJS is configured; direct email otherwise
 
 ## Tech Stack
 
 - React 19
 - React Router
-- Framer Motion
-- Lucide React
 - Vite (via `rolldown-vite`)
 - Express (optional local server in `server/`)
 
@@ -71,6 +69,7 @@ npm run dev
 ## Notes
 
 - `dist/` is generated during build and is not committed.
+- The Vercel rewrites let readers open project detail links directly.
 - Keep `.env` private. Use `.env.example` for shared config keys.
 
 ## License
