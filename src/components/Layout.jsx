@@ -56,9 +56,12 @@ export default function Layout() {
   }
 
   useEffect(() => {
-    if (hash === "#contact" || hash === "#work" || hash === "#founder" || hash === "#main-content") {
+    if (["#contact", "#work", "#founder", "#main-content", "#demo"].includes(hash)) {
       const id = hash.slice(1);
-      const frame = requestAnimationFrame(() => smoothScrollTo(id));
+      const frame = requestAnimationFrame(() => {
+        const headerHeight = document.querySelector(".site-header")?.offsetHeight ?? 70;
+        smoothScrollTo(id, headerHeight + 14);
+      });
       return () => cancelAnimationFrame(frame);
     }
     window.scrollTo(0, 0);

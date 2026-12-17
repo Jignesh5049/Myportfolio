@@ -1,16 +1,12 @@
 import { Link } from "react-router-dom";
 import {
   AnimatedText,
-  HeroStage,
   ProjectSpotlight,
   RevealSection,
 } from "../components/Editorial.jsx";
 import {
   Arrow,
-  Code,
   Globe,
-  Mail,
-  MapPin,
   PenTool,
   Smartphone,
 } from "../components/Icons.jsx";
@@ -18,6 +14,8 @@ import { getProjectBySlug, PROJECTS } from "../data/projects.js";
 import { smoothScrollTo } from "../utils/scroll.js";
 import Contact from "./Contact.jsx";
 import FounderSection from "../components/FounderSection.jsx";
+import InventoryDemo from "../components/InventoryDemo.jsx";
+import "../arcade.css";
 
 const featuredSlugs = [
   "biznest-business-enablement-platform",
@@ -65,63 +63,29 @@ export default function Home() {
 
   return (
     <>
-      <section className="wrap home-hero" aria-labelledby="home-heading">
-        <div className="hero-copy">
-          <div className="hero-dateline">
-            <Link className="inline-meta founder-jump" to="/#founder">
-              <Code size={14} />
-              <span>Founder, The Velnix · Developer</span>
-            </Link>
-            <span aria-hidden="true">—</span>
-            <span className="inline-meta">
-              <MapPin size={14} />
-              <span>Anand, Gujarat</span>
-            </span>
+      <section className="wrap arcade-hero" aria-labelledby="home-heading">
+        <div className="arcade-intro">
+          <div className="arcade-byline">
+            <span className="arcade-spark" aria-hidden="true">✳</span>
+            Jignesh Prajapati <span className="arcade-slash" aria-hidden="true">/</span> Gujarat, India
           </div>
-          <AnimatedText
-            as="h1"
-            id="home-heading"
-            text="Jignesh Prajapati"
-            immediate
-          />
-          <p className="lead">
-            I’m the founder of The Velnix. My team and I build web and mobile products for everyday operations, including BookMyZone for gaming and sports venues.
+          <h1 id="home-heading">Don’t just look.<br /><em>Try it.</em></h1>
+          <p>
+            I’m Jignesh, founder of <Link to="/#founder">The Velnix</Link>. I build mobile apps and web tools for the people who use them every day. Here’s a small piece of one you can actually run.
           </p>
-          <div className="hero-actions">
-            <a
-              className="button primary"
-              href="#work"
-              onClick={(event) => {
-                event.preventDefault();
-                smoothScrollTo("work");
-              }}
-            >
-              <span>Explore work</span>
-              <Arrow direction="down" />
-            </a>
-            <Link
-              className="button secondary"
-              to="/#contact"
-              onClick={(event) => {
-                event.preventDefault();
-                smoothScrollTo("contact");
-              }}
-            >
-              <Mail size={15} />
-              <span>Get in touch</span>
-            </Link>
+          <div className="arcade-actions">
+            <a className="button primary" href="#demo">Play the demo <Arrow direction="down" /></a>
+            <a className="text-link" href="#work">See my work <Arrow /></a>
           </div>
         </div>
-        <HeroStage />
+        <InventoryDemo />
       </section>
 
-      <hr className="section-rule" />
-
-      <section id="work" aria-labelledby="work-heading">
+      <section id="work" className="arcade-work" aria-labelledby="work-heading" tabIndex={-1}>
         <div className="wrap chapter-head">
           <div>
-            <p className="eyebrow">01 / Selected Work</p>
-            <AnimatedText as="h2" id="work-heading" text="Flagship Projects" />
+            <p className="eyebrow">The portfolio</p>
+            <AnimatedText as="h2" id="work-heading" text="What I’ve built." />
           </div>
           <Link className="text-link" to="/projects">
             <span>All {PROJECTS.length} projects</span>
