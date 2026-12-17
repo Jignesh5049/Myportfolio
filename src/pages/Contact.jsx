@@ -1,6 +1,7 @@
-import { Arrow } from "../components/Editorial.jsx";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import { AnimatedText } from "../components/Editorial.jsx";
+import { Mail, Send } from "../components/Icons.jsx";
 import { ABOUT_COPY } from "../data/profile.js";
 
 const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -27,9 +28,17 @@ export default function Contact() {
     setBusy(true);
     setStatus("Sending…");
     try {
-      await emailjs.send(serviceId, templateId, {
-        from_name: name, from_email: email, message, to_email: ABOUT_COPY.email,
-      }, publicKey);
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: name,
+          from_email: email,
+          message,
+          to_email: ABOUT_COPY.email,
+        },
+        publicKey
+      );
       form.reset();
       setStatus("Message sent. Thanks for getting in touch.");
     } catch {
@@ -39,19 +48,64 @@ export default function Contact() {
     }
   }
 
-  return <section className="wrap section-block contact" id="contact" aria-labelledby="contact-title">
-    <div className="contact-inner">
-      <div><p className="eyebrow">03 / Contact</p><h2 id="contact-title">Get in touch.</h2>
-        <p>Tell me what you’re working on or what you’d like to build.</p>
-        <a className="text-link" href={`mailto:${ABOUT_COPY.email}`}>{ABOUT_COPY.email} <Arrow /></a>
+  return (
+    <section
+      className="wrap contact-section"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
+      <div className="contact-inner">
+        <div className="contact-copy">
+          <p className="eyebrow">Contact</p>
+          <AnimatedText as="h2" id="contact-title" text="Get in touch" />
+          <p className="contact-lead">
+            Tell me what you’re working on or what you’d like to build.
+          </p>
+          <a className="button secondary" href={`mailto:${ABOUT_COPY.email}`}>
+            <Mail size={15} />
+            <span>{ABOUT_COPY.email}</span>
+          </a>
+        </div>
+        {hasForm && (
+          <form className="contact-form" onSubmit={send}>
+            <label>
+              Your name
+              <input
+                name="name"
+                autoComplete="name"
+                minLength={2}
+                maxLength={120}
+                required
+              />
+            </label>
+            <label>
+              Email
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={254}
+                required
+              />
+            </label>
+            <label>
+              Message
+              <textarea
+                name="message"
+                rows={4}
+                minLength={10}
+                maxLength={4000}
+                required
+              />
+            </label>
+            <button className="button primary" type="submit" disabled={busy}>
+              <Send size={15} />
+              <span>{busy ? "Sending…" : "Send message"}</span>
+            </button>
+            <p role="status">{status}</p>
+          </form>
+        )}
       </div>
-      {hasForm && <form className="contact-form" onSubmit={send}>
-        <label>Your name<input name="name" autoComplete="name" minLength={2} maxLength={120} required /></label>
-        <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-        <label>Message<textarea name="message" rows={4} minLength={10} maxLength={4000} required /></label>
-        <button className="button primary" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"} <Arrow /></button>
-        <p role="status">{status}</p>
-      </form>}
-    </div>
-  </section>;
+    </section>
+  );
 }

@@ -8,57 +8,74 @@ import About from "./pages/About.jsx";
 import ProjectDetails from "./pages/ProjectDetails.jsx";
 
 class ErrorBoundary extends React.Component {
-    constructor(props) {
-        super(props);
-        this.state = { hasError: false };
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error) {
+    console.error("App error:", error);
+  }
+
+  handleReload = () => {
+    window.location.reload();
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="error-fallback">
+          <h2>Something went wrong</h2>
+          <p>
+            Please refresh the page. If it happens again, clear the cache and
+            try once more.
+          </p>
+          <button
+            type="button"
+            className="button primary"
+            onClick={this.handleReload}
+          >
+            Reload page
+          </button>
+        </div>
+      );
     }
 
-    static getDerivedStateFromError() {
-        return { hasError: true };
-    }
-
-    componentDidCatch(error) {
-        console.error("App error:", error);
-    }
-
-    handleReload = () => {
-        window.location.reload();
-    };
-
-    render() {
-        if (this.state.hasError) {
-            return (
-                <div className="error-fallback">
-                    <h2>Something went wrong.</h2>
-                    <p>Please refresh the page. If it happens again, clear the cache and try once more.</p>
-                    <button type="button" className="btn primary" onClick={this.handleReload}>
-                        Reload page
-                    </button>
-                </div>
-            );
-        }
-
-        return this.props.children;
-    }
+    return this.props.children;
+  }
 }
 
 function App() {
-    return (
-        <BrowserRouter>
-            <ErrorBoundary>
-                <Routes>
-                    <Route element={<Layout />}>
-                        <Route index element={<Home />} />
-                        <Route path="about" element={<About />} />
-                        <Route path="projects" element={<Projects />} />
-                        <Route path="projects/:slug" element={<ProjectDetails />} />
-                        <Route path="experience" element={<Experience />} />
-                        <Route path="*" element={<section className="wrap page-intro"><h1>Page not found.</h1><Link className="text-link" to="/">Back to home</Link></section>} />
-                    </Route>
-                </Routes>
-            </ErrorBoundary>
-        </BrowserRouter>
-    );
+  return (
+    <BrowserRouter>
+      <ErrorBoundary>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="about" element={<About />} />
+            <Route path="projects" element={<Projects />} />
+            <Route path="projects/:slug" element={<ProjectDetails />} />
+            <Route path="experience" element={<Experience />} />
+            <Route
+              path="*"
+              element={
+                <section className="wrap page-intro">
+                  <h1>Page not found</h1>
+                  <Link className="text-link" to="/">
+                    Back to home
+                  </Link>
+                </section>
+              }
+            />
+          </Route>
+        </Routes>
+      </ErrorBoundary>
+    </BrowserRouter>
+  );
 }
 
 export default App;

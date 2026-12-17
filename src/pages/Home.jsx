@@ -1,42 +1,219 @@
 import { Link } from "react-router-dom";
-import { Arrow, ProjectTile } from "../components/Editorial.jsx";
-import InventoryDemo from "../components/InventoryDemo.jsx";
-import { getProjectBySlug } from "../data/projects.js";
+import {
+  AnimatedText,
+  Portrait,
+  ProjectSpotlight,
+  RevealSection,
+} from "../components/Editorial.jsx";
+import {
+  Arrow,
+  Code,
+  Globe,
+  Mail,
+  MapPin,
+  PenTool,
+  Smartphone,
+} from "../components/Icons.jsx";
+import { getProjectBySlug, PROJECTS } from "../data/projects.js";
+import { smoothScrollTo } from "../utils/scroll.js";
 import Contact from "./Contact.jsx";
 
-const featured = [
+const featuredSlugs = [
   "biznest-business-enablement-platform",
   "biznest-mobile-business-app",
   "vintage-rides-hub",
+  "expense-tracker-flutter",
+];
+
+const journeySteps = [
+  {
+    step: "01 · UI/UX Design",
+    role: "UI/UX Design Intern",
+    place: "Venom Technology · Anand · 2025",
+    summary:
+      "Created wireframes, component grids, and interactive Figma prototypes for web and mobile products.",
+    Icon: PenTool,
+  },
+  {
+    step: "02 · Mobile Engineering",
+    role: "Flutter Developer Intern",
+    place: "TenUp Software Service · Vadodara · 2026",
+    summary:
+      "Built cross-platform Flutter screens, state management flows, and responsive UI components in Dart.",
+    Icon: Smartphone,
+  },
+  {
+    step: "03 · Product Founder",
+    role: "Founder",
+    place: "The Velnix & BookMyZone · Anand",
+    summary: (
+      <>
+        Founded <a href="https://www.thevelnix.com/">The Velnix</a> and built{" "}
+        <a href="https://www.bookmyzone.in/">BookMyZone</a>, a reservation and
+        floor-operations dashboard for venue teams.
+      </>
+    ),
+    Icon: Globe,
+  },
 ];
 
 export default function Home() {
-  return <>
-    <section className="wrap arcade-hero" aria-labelledby="arcade-heading">
-      <div className="arcade-intro">
-        <div className="arcade-byline"><span className="arcade-spark" aria-hidden="true">✳</span> Jignesh Prajapati <span className="arcade-slash">/</span> Gujarat, India</div>
-        <h1 id="arcade-heading">Don’t just look.<br/><em>Try it.</em></h1>
-        <p>I’m Jignesh. I build mobile apps and web tools for the people who use them every day. Here’s a small piece of one you can actually run.</p>
-        <div className="arcade-actions">
-          <Link className="button primary" to="/#demo">Play the demo <Arrow direction="down" /></Link>
-          <a className="text-link" href="#work">See my work <Arrow /></a>
+  const featuredProjects = featuredSlugs
+    .map((slug) => getProjectBySlug(slug))
+    .filter(Boolean);
+
+  return (
+    <>
+      <section className="wrap home-hero" aria-labelledby="home-heading">
+        <div className="hero-copy">
+          <div className="hero-dateline">
+            <span className="inline-meta">
+              <Code size={14} />
+              <span>Mobile &amp; Web Developer</span>
+            </span>
+            <span aria-hidden="true">—</span>
+            <span className="inline-meta">
+              <MapPin size={14} />
+              <span>Anand, Gujarat</span>
+            </span>
+          </div>
+          <AnimatedText
+            as="h1"
+            id="home-heading"
+            text="Jignesh Prajapati"
+            immediate
+          />
+          <p className="lead">
+            Designing and building cross-platform mobile apps and web tools for
+            everyday operations.
+          </p>
+          <div className="hero-actions">
+            <a
+              className="button primary"
+              href="#work"
+              onClick={(event) => {
+                event.preventDefault();
+                smoothScrollTo("work");
+              }}
+            >
+              <span>Explore work</span>
+              <Arrow direction="down" />
+            </a>
+            <Link
+              className="button secondary"
+              to="/#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                smoothScrollTo("contact");
+              }}
+            >
+              <Mail size={15} />
+              <span>Get in touch</span>
+            </Link>
+          </div>
         </div>
-      </div>
-      <InventoryDemo />
-    </section>
-    <section className="wrap section-block arcade-work" id="work">
-      <div className="section-heading">
-        <div><p className="eyebrow">The portfolio</p><h2>What I’ve built.</h2></div>
-        <Link className="text-link" to="/projects">All projects <Arrow /></Link>
-      </div>
-      <div className="featured-grid">
-        {featured.map((slug, index) => <ProjectTile key={slug} project={getProjectBySlug(slug)} number={index + 1} featured />)}
-      </div>
-    </section>
-    <section className="wrap section-block home-context">
-      <div><p className="eyebrow">Behind the work</p><h2>From Figma to Flutter.</h2></div>
-      <div><p>I started in UI/UX design at Venom Technology and worked on Flutter features at TenUp. I also founded The Velnix, where we built BookMyZone for gaming and sports venue staff.</p><Link className="text-link" to="/experience">See my experience <Arrow /></Link></div>
-    </section>
-    <Contact />
-  </>;
+        <Portrait priority />
+      </section>
+
+      <hr className="section-rule" />
+
+      <section id="work" aria-labelledby="work-heading">
+        <div className="wrap chapter-head">
+          <div>
+            <p className="eyebrow">01 / Selected Work</p>
+            <AnimatedText as="h2" id="work-heading" text="Flagship Projects" />
+          </div>
+          <Link className="text-link" to="/projects">
+            <span>All {PROJECTS.length} projects</span>
+            <Arrow />
+          </Link>
+        </div>
+
+        <div className="wrap chapter-jumper-wrap">
+          <nav className="chapter-jumper" aria-label="Jump to flagship project">
+            {featuredProjects.map((project, index) => (
+              <button
+                key={project.slug}
+                type="button"
+                className="jumper-link"
+                onClick={() => smoothScrollTo(`spotlight-${project.slug}`)}
+              >
+                <span className="jumper-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{project.cardTitle ?? project.title}</span>
+                <Arrow direction="down" size={13} />
+              </button>
+            ))}
+          </nav>
+        </div>
+
+        {featuredProjects.map((project, index) => (
+          <div key={project.slug}>
+            <hr className="section-rule" />
+            <div className="wrap spotlight-band">
+              <ProjectSpotlight
+                project={project}
+                index={index}
+                total={featuredProjects.length}
+              />
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <hr className="section-rule" />
+
+      <section
+        className="wrap journey-section"
+        aria-labelledby="journey-heading"
+      >
+        <div className="journey-grid">
+          <div className="journey-sticky">
+            <p className="eyebrow">02 / The Journey</p>
+            <AnimatedText
+              as="h2"
+              id="journey-heading"
+              text="From Figma to Flutter"
+            />
+            <p className="lead">
+              How visual design, mobile engineering, and product ownership grew
+              across recent roles.
+            </p>
+            <Link className="text-link" to="/experience">
+              <span>Full timeline</span>
+              <Arrow />
+            </Link>
+          </div>
+
+          <div className="journey-cards">
+            {journeySteps.map((item) => {
+              const Icon = item.Icon;
+              return (
+                <RevealSection
+                  as="article"
+                  className="journey-card"
+                  key={item.step}
+                >
+                  <div className="journey-card-head">
+                    <span className="inline-meta">
+                      <Icon size={15} />
+                      <span className="eyebrow">{item.step}</span>
+                    </span>
+                  </div>
+                  <h3>{item.role}</h3>
+                  <p className="journey-place">{item.place}</p>
+                  <p className="journey-summary">{item.summary}</p>
+                </RevealSection>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <hr className="section-rule" />
+
+      <Contact />
+    </>
+  );
 }
